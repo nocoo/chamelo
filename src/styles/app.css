@@ -99,7 +99,7 @@ svg {
   gap: 9px;
   white-space: nowrap;
 }
-.brand > span:first-of-type {
+.brand > span:where(:first-of-type) {
   font-family: var(--font-serif);
   font-size: 27px;
   line-height: 1;
@@ -303,14 +303,14 @@ svg {
   min-height: 40px;
   transition: background 180ms;
 }
-.category-tabs button:first-child {
+.category-tabs button:where(:first-child) {
   padding-left: 13px;
 }
-.category-tabs button:hover {
+.category-tabs button:where(:hover) {
   background: var(--surface-glass);
   color: var(--ink);
 }
-.category-tabs button[aria-pressed="true"] {
+.category-tabs button:where([aria-pressed="true"]) {
   background: var(--surface-glass);
   color: var(--ink-deep);
   box-shadow:
@@ -579,7 +579,7 @@ svg {
   gap: 8px;
   margin-bottom: 11px;
 }
-.section-heading > div:first-child {
+.section-heading > div:where(:first-child) {
   display: flex;
   gap: 8px;
   align-items: center;
@@ -760,7 +760,7 @@ svg {
   font-size: 7.5px;
   letter-spacing: 0.5px;
 }
-.browser-bar > span:last-child {
+.browser-bar > span:where(:last-child) {
   font-size: 11px;
 }
 .browser-dots {
@@ -774,7 +774,7 @@ svg {
   border-radius: 50%;
   background: var(--control-tint);
 }
-.browser-dots i:first-child {
+.browser-dots i:where(:first-child) {
   background: var(--theme-accent);
 }
 .browser-lock {
@@ -795,7 +795,7 @@ svg {
 .site-preview[data-mode="light"] {
   color-scheme: light;
 }
-.site-preview button:focus-visible {
+.site-preview button:where(:focus-visible) {
   outline-color: var(--palette-focus);
 }
 .site-preview-nav {
@@ -935,7 +935,7 @@ svg {
   letter-spacing: 0.8px;
   color: var(--palette-text-muted);
 }
-.preview-bottom > span:last-child {
+.preview-bottom > span:where(:last-child) {
   font-size: 5.5px;
 }
 .browser-window--mobile {
@@ -1051,7 +1051,7 @@ svg {
   background: var(--theme-primary-hover);
   box-shadow: 0 4px 12px #263b3322;
 }
-.button-primary > svg:last-child:not(:first-child) {
+.button-primary > svg:where(:last-child:not(:first-child)) {
   margin-left: 6px;
 }
 .button-secondary {
@@ -1131,7 +1131,7 @@ svg {
   letter-spacing: 0.5px;
   gap: 16px;
 }
-.site-footer > span:first-child {
+.site-footer > span:where(:first-child) {
   font-size: 9px;
   letter-spacing: 1.1px;
 }
@@ -1410,7 +1410,7 @@ svg {
   padding: 11px 0;
   font-size: 10px;
 }
-.contrast-row > span:first-child {
+.contrast-row > span:where(:first-child) {
   flex: 1;
   color: var(--muted);
 }
@@ -1465,7 +1465,7 @@ svg {
   font-size: 24px;
   gap: 12px;
 }
-.site-preview--expanded .preview-wordmark > span {
+:where(.site-preview--expanded) .preview-wordmark > span {
   font-size: 9px;
 }
 .site-preview--expanded .preview-nav-links {
@@ -1544,7 +1544,7 @@ svg {
   padding: 0 42px 25px;
   font-size: 10px;
 }
-.site-preview--expanded .preview-bottom > span:last-child {
+:where(.site-preview--expanded) .preview-bottom > span:where(:last-child) {
   font-size: 9px;
 }
 @keyframes arrive {
@@ -1621,7 +1621,7 @@ svg {
   .section-english {
     display: none;
   }
-  .preview-footnote > span:first-child {
+  .preview-footnote > span:where(:first-child) {
     max-width: 60%;
     font-size: 8px;
   }
@@ -1757,7 +1757,7 @@ svg {
     width: 32px;
     height: 32px;
   }
-  .brand > span:first-of-type {
+  .brand > span:where(:first-of-type) {
     font-size: 27px;
   }
   .brand img {
@@ -1947,7 +1947,7 @@ svg {
   .preview-footnote {
     min-height: 36px;
   }
-  .preview-footnote > span:first-child {
+  .preview-footnote > span:where(:first-child) {
     max-width: none;
     font-size: 9px;
   }
@@ -2013,13 +2013,13 @@ svg {
     padding-block: 21px;
     font-size: 10px;
   }
-  .site-footer > span:nth-child(2) {
+  .site-footer > span:where(:nth-child(2)) {
     display: none;
   }
-  .site-footer > span:first-child {
+  .site-footer > span:where(:first-child) {
     font-size: 10px;
   }
-  .site-footer > span:last-child {
+  .site-footer > span:where(:last-child) {
     font-size: 10px;
     margin-left: auto;
   }
@@ -2109,7 +2109,7 @@ svg {
   .site-preview--expanded .preview-wordmark {
     font-size: 20px;
   }
-  .site-preview--expanded .preview-wordmark > span {
+  :where(.site-preview--expanded) .preview-wordmark > span {
     font-size: 7px;
   }
   .site-preview--expanded .preview-nav-links {
@@ -2158,10 +2158,10 @@ svg {
   .header-nav {
     gap: 13px;
   }
-  .header-nav button > svg {
+  .header-nav :where(button) > svg {
     display: none;
   }
-  .brand > span:first-of-type {
+  .brand > span:where(:first-of-type) {
     font-size: 24px;
   }
   .brand img {
@@ -2205,7 +2205,7 @@ svg {
     gap: 6px;
     font-size: 10px;
   }
-  .export-actions .button-primary > svg:last-child {
+  :where(.export-actions) .button-primary > svg:where(:last-child) {
     display: none;
   }
   .preview-copy h3 {
@@ -2221,7 +2221,7 @@ svg {
   .preview-footnote .contrast-pass {
     font-size: 8px;
   }
-  .site-footer > span:last-child {
+  .site-footer > span:where(:last-child) {
     margin-left: 0;
   }
 }
