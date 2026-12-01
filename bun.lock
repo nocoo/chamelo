@@ -19,7 +19,7 @@
         "@types/culori": "4.0.1",
         "@types/node": "26.6.11",
         "@types/quantize": "1.0.2",
-        "@types/react": "19.3.0",
+        "@types/react": "19.3.3",
         "@types/react-dom": "19.3.0",
         "@vitejs/plugin-react": "6.3.0",
         "@vitest/coverage-v8": "5.1.1",
@@ -275,7 +275,7 @@
 
     "@types/quantize": ["@types/quantize@1.0.2", "", {}, "sha512-dABtiRbR6TY6ViDvzPj9etP49GRBNGr8tFF2E08a4wgF6l+UdVjuNGemZj7kOcdbO8Mz3ER+LONw2Z7stsN5Kg=="],
 
-    "@types/react": ["@types/react@19.3.0", "", { "dependencies": { "csstype": "^3.2.2" } }, "sha1-Ozzo2MFif7XM1NrdV+9EXFoVO3c="],
+    "@types/react": ["@types/react@19.3.3", "", { "dependencies": { "csstype": "^3.2.2" } }, "sha512-K8uWpJc4teiuOPdiP1umjeA9rGMgVPiXuoL66fcS1QlwBT1WMqY8PORmub9FadopIs+RCW6siYEs7Lpq+vDlog=="],
 
     "@types/react-dom": ["@types/react-dom@19.3.0", "", { "peerDependencies": { "@types/react": "^19.3.0" } }, "sha1-kClKkmbv2SilJm8hENYNXbpQFdI="],
 
