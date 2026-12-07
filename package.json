@@ -40,7 +40,7 @@
     "liquid-glass-web-react": "0.1.1"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.9",
+    "@biomejs/biome": "2.6.10",
     "@playwright/test": "1.65.1",
     "@types/culori": "4.0.1",
     "@types/node": "26.6.11",
