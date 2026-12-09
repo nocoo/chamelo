@@ -1,7 +1,7 @@
 ---
 
 name: chamelo-palette
-description: Author or revise a Chamelo palette end to end — culturally situated scene artwork, archived prompt and extraction evidence, six curated swatches from the traditional colour vocabulary, twelve semantic tokens, 60/30/10 proportions, contrast verification — and promote it from draft to published. Use for adding, regenerating or auditing Chamelo artworks and palettes; Chinese triggers 新增色板, 生成配图, 重做配图, 策展配色.
+description: "Author, regenerate, audit, or promote Chamelo palettes and artworks (新增色板, 生成配图, 重做配图, 策展配色)."
 ---
 
 # Chamelo palette authoring
