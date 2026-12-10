@@ -13,7 +13,10 @@ function request(pathname: string): Promise<Response> {
 }
 
 async function main() {
-  const expectedIndex = await readFile(new URL('../dist/index.html', import.meta.url), 'utf8');
+  const expectedIndex = await readFile(
+    new URL('../.cloudflare/output/v1/workers/default/assets/index.html', import.meta.url),
+    'utf8',
+  );
   const [live, page] = await Promise.all([request('/api/live'), request('/')]);
   assertLiveResponse(live, await live.json(), manifest.version);
   if (page.status !== 200 || !page.headers.get('content-type')?.includes('text/html')) {
@@ -26,7 +29,9 @@ async function main() {
   if (!entry) throw new Error('The build has no same-origin JavaScript entry.');
   const asset = await request(entry);
   if (asset.status !== 200) throw new Error('The production JavaScript entry is unavailable.');
-  const expectedScript = await readFile(new URL(`../dist${entry}`, import.meta.url));
+  const expectedScript = await readFile(
+    new URL(`../.cloudflare/output/v1/workers/default/assets${entry}`, import.meta.url),
+  );
   if (!expectedScript.equals(Buffer.from(await asset.arrayBuffer()))) {
     throw new Error('The deployed JavaScript differs from the proven local build.');
   }

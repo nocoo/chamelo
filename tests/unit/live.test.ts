@@ -41,7 +41,7 @@ describe('local health middleware', () => {
     const response = await fetch(`${origin}/api/live`, { method: 'POST' });
     expect(response.status).toBe(405);
     expect(response.headers.get('allow')).toBe('GET, HEAD');
-    expect((await response.json()).status).toBe('error');
+    expect(await response.json()).toMatchObject({ status: 'error' });
     expect((await fetch(`${origin}/api/live-extra`)).status).toBe(404);
   });
 });

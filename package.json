@@ -14,11 +14,12 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "cf build",
     "preview": "vite preview",
+    "cf:typegen": "cf workers types",
     "lint": "biome check --error-on-warnings .",
     "format": "biome check --write .",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "cf workers types && tsc --noEmit",
     "test": "vitest run",
     "test:coverage": "bun scripts/unit-coverage-gate.ts",
     "test:e2e": "playwright test",
@@ -28,7 +29,8 @@
     "verify:production": "bun scripts/verify-production.ts",
     "verify:l1-gate": "bun scripts/verify-l1-gate.ts",
     "prepare": "husky",
-    "deploy": "bun run build && wrangler deploy"
+    "deploy": "cf deploy --prebuilt",
+    "deploy:check": "cf deploy --prebuilt --dry-run"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "5.3.0",
@@ -41,6 +43,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
+    "@cloudflare/vite-plugin": "2.0.0",
     "@playwright/test": "1.65.2",
     "@types/culori": "4.0.1",
     "@types/node": "26.6.11",
@@ -49,12 +52,12 @@
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.3.1",
     "@vitest/coverage-v8": "5.1.2",
+    "cf": "1.0.0",
     "husky": "9.1.7",
     "quantize": "1.0.2",
     "sharp": "0.35.6",
     "typescript": "7.0.2",
     "vite": "8.4.1",
-    "vitest": "5.1.2",
-    "wrangler": "4.171.0"
+    "vitest": "5.1.2"
   }
 }

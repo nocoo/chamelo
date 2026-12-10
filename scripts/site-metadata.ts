@@ -30,7 +30,7 @@ export function siteMetadata(version: string): Plugin {
     },
     configurePreviewServer(server) {
       const artifact = readFileSync(
-        resolve(server.config.root, server.config.build.outDir, 'api/live'),
+        resolve(server.config.root, '.cloudflare/output/v1/workers/default/assets', 'api/live'),
         'utf8',
       );
       server.middlewares.use(liveMiddleware(artifact));

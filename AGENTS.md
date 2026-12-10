@@ -5,7 +5,8 @@ Docs: [README](README.md) · [Product Spec](docs/01-product-spec.md) · [Brand](
 
 ## Commands & Pitfalls
 
-- Local dev: `https://chamelo.dev.hexly.ai` (`127.0.0.1:7061`); reserved test ports E2E `17061`, Playwright/BDD `27061`.
+- Local dev: `https://chamelo.dev.hexly.ai` (`127.0.0.1:7061`, `bun run dev` or `cf dev`); reserved test ports E2E `17061`, Playwright/BDD `27061`.
+- Cloudflare CLI (`cf@1.0.0` + `cloudflare.config.ts` + `@cloudflare/vite-plugin@2.0.0`): `bun run cf:typegen` (`cf workers types` -> `.cloudflare/types/index.d.ts`), `bun run build` (`cf build` -> `.cloudflare/output/v1/workers/default/assets`), `bun run deploy:check` (`cf deploy --prebuilt --dry-run`).
 - `bun run artwork:prepare -- <id> --model gpt-image-2.5-sunburst` runs offline and requires the real `--model` string (cannot infer from pixels).
 - `bun run release -- --dry-run` commits locally only; `bun run verify:l1-gate` proves the Husky pre-commit gate.
 
@@ -18,7 +19,7 @@ Docs: [README](README.md) · [Product Spec](docs/01-product-spec.md) · [Brand](
 - Derive catalogue numbers from `src/data/collection.ts` position; never store numbers in data.
 - `src/services/appearance.ts` opposite-mode derivation must pass `themeContrastChecks`; curated tokens stay authoritative for exports and preview.
 - Root `.env` (`AZURE_OPENAI_ENDPOINT`/`AZURE_OPENAI_API_KEY`) is internal generation only; never print, track, or expose via `VITE_` or client code.
-- `package.json` is version SSOT (`/api/live` is static liveness); `main` triggers Worker CD (`pipeline.yml` D1–D5 reusing `chamelo-dist`); no local deploy.
+- `package.json` is version SSOT (`/api/live` is static liveness); `main` triggers Worker CD (`pipeline.yml` D1–D5 reusing B1 `.cloudflare/output`); no local deploy.
 
 ## Quality Exceptions
 
