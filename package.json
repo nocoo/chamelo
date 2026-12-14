@@ -33,7 +33,7 @@
     "deploy:check": "cf deploy --prebuilt --dry-run"
   },
   "dependencies": {
-    "@fontsource-variable/manrope": "5.3.0",
+    "@fontsource-variable/manrope": "5.3.2",
     "@fontsource-variable/noto-serif-sc": "5.3.1",
     "culori": "4.0.2",
     "liquid-glass-web-react": "0.1.1",

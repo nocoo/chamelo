@@ -5,7 +5,7 @@
     "": {
       "name": "chamelo",
       "dependencies": {
-        "@fontsource-variable/manrope": "5.3.0",
+        "@fontsource-variable/manrope": "5.3.2",
         "@fontsource-variable/noto-serif-sc": "5.3.1",
         "culori": "4.0.2",
         "liquid-glass-web-react": "0.1.1",
@@ -97,7 +97,7 @@
 
     "@emnapi/runtime": ["@emnapi/runtime@1.11.3", "", { "dependencies": { "tslib": "^2.4.0" } }, "sha1-hCV647BTHrKuwf+iPXBwDaAHupU="],
 
-    "@fontsource-variable/manrope": ["@fontsource-variable/manrope@5.3.0", "", {}, "sha1-2pe0J6hUuBaRQTZLgICp5fOSJRg="],
+    "@fontsource-variable/manrope": ["@fontsource-variable/manrope@5.3.2", "", {}, "sha512-j5bkPIJfdCdwLbeqxTn+/eCWEA5MYDC47nQTQI55OaXT6JfjjeHZpSkFpVsEVHaZC9DU63RITWnw0UDoro6raw=="],
 
     "@fontsource-variable/noto-serif-sc": ["@fontsource-variable/noto-serif-sc@5.3.1", "", {}, "sha512-aIHcBaL13QctVaJFeT6wqfgO9Rq/cNtD5g2ob4ze59fYPYwacGthnIrHBe83kDpMEB/k6VGtGc6fS99RImcoSQ=="],
 
