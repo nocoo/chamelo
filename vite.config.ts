@@ -22,6 +22,8 @@ export default defineConfig({
   test: {
     include: ['tests/unit/**/*.test.ts'],
     environment: 'node',
+    allowOnly: false,
+    passWithNoTests: false,
     coverage: {
       provider: 'v8',
       include: ['src/services/**/*.ts', 'src/viewmodels/**/*.ts', 'scripts/lib/**/*.ts'],
