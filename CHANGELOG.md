@@ -4,6 +4,10 @@
 
 - Harden L1 pre-commit: explicit lint/types/unit-coverage path, skip/empty/summary checks, and `bun run verify:l1-gate` with CI proof.
 
+## v0.2.4 - 2026-12-18
+
+- ci: bump `nocoo/base-ci` to `v2026.27` (`a8a3184`) and Node.js to `26.15.1` (CVE-2026-143945).
+
 ## v0.2.2 - 2026-11-03
 
 - chore(deps): bump wrangler, @types/node and @biomejs/biome
