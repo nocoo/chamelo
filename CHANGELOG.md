@@ -1,8 +1,8 @@
 # Changelog
 
-## Unreleased
+## v0.2.5 - 2026-12-19
 
-- Harden L1 pre-commit: explicit lint/types/unit-coverage path, skip/empty/summary checks, and `bun run verify:l1-gate` with CI proof.
+- 0fb3907 chore: migrate to bun 1.5 native tooling
 
 ## v0.2.4 - 2026-12-18
 
