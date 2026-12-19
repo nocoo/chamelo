@@ -4,7 +4,7 @@
   "version": "0.2.4",
   "type": "module",
   "description": "Chinese cultural imagery, curated into considered website color systems.",
-  "packageManager": "bun@1.4.3",
+  "packageManager": "bun@1.5.0",
   "overrides": {
     "undici": "7.30.1",
     "ws": "8.23.1"
@@ -17,18 +17,18 @@
     "build": "cf build",
     "preview": "vite preview",
     "cf:typegen": "cf workers types",
-    "lint": "biome check --error-on-warnings .",
-    "format": "biome check --write .",
-    "typecheck": "cf workers types && tsc --noEmit",
-    "test": "vitest run",
-    "test:coverage": "bun scripts/unit-coverage-gate.ts",
+    "lint": "bun lint --no-script --max-warnings=0",
+    "lint:fix": "bun lint --no-script --fix",
+    "format": "bun fmt --check --no-script",
+    "format:write": "bun fmt --no-script",
+    "typecheck": "bun check --no-script",
+    "test": "bun test tests/unit",
+    "test:coverage": "bun test tests/unit --coverage --coverage-reporter=text --coverage-reporter=lcov --coverage-dir=coverage",
     "test:e2e": "playwright test",
-    "check": "bun run lint && bun run typecheck && bun run test:coverage",
+    "check": "bun fmt --check --no-script && bun lint --no-script --max-warnings=0 && bun check --no-script",
     "artwork:prepare": "bun scripts/prepare-artwork.ts",
     "release": "bun scripts/release.ts",
     "verify:production": "bun scripts/verify-production.ts",
-    "verify:l1-gate": "bun scripts/verify-l1-gate.ts",
-    "prepare": "husky",
     "deploy": "cf deploy --prebuilt",
     "deploy:check": "cf deploy --prebuilt --dry-run"
   },
@@ -42,22 +42,18 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.11",
     "@cloudflare/vite-plugin": "2.0.3",
     "@playwright/test": "1.66.0",
+    "@types/bun": "1.5.0",
     "@types/culori": "4.0.1",
     "@types/node": "26.6.12",
     "@types/quantize": "1.0.2",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.3.1",
-    "@vitest/coverage-v8": "5.1.2",
     "cf": "1.1.0",
-    "husky": "9.1.7",
     "quantize": "1.0.2",
     "sharp": "0.35.6",
-    "typescript": "7.0.2",
-    "vite": "8.4.1",
-    "vitest": "5.1.2"
+    "vite": "8.4.1"
   }
 }

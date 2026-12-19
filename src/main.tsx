@@ -2,6 +2,7 @@ import '@fontsource-variable/manrope';
 import '@fontsource-variable/noto-serif-sc';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+
 import { App } from './views/App';
 import './styles/tokens.css';
 import './styles/app.css';

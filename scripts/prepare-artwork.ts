@@ -2,8 +2,10 @@ import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { parseArgs } from 'node:util';
+
 import quantize from 'quantize';
 import sharp from 'sharp';
+
 import { artworkPlan } from './lib/artwork.ts';
 
 process.chdir(resolve(import.meta.dirname, '..'));

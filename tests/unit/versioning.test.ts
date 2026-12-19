@@ -1,4 +1,5 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'bun:test';
+
 import { nextVersion, parseVersion } from '../../scripts/lib/versioning';
 
 const context = { elapsedDays: 1, changedLines: 100, breaking: false };

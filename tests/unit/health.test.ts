@@ -1,4 +1,5 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'bun:test';
+
 import { assertLiveResponse } from '../../scripts/lib/health';
 
 const version = '0.2.2';
@@ -46,11 +47,13 @@ describe('production health contract', () => {
     expect(() => assertLiveResponse(response, payload, version)).toThrow('no-store');
   });
 
-  it.each([null, [], 'ok', 1])('rejects non-object payloads: %s', (body) => {
-    expect(() => assertLiveResponse(new Response(null, { headers }), body, version)).toThrow(
-      'JSON object',
-    );
-  });
+  for (const body of [null, [], 'ok', 1]) {
+    it(`rejects non-object payloads: ${JSON.stringify(body)}`, () => {
+      expect(() => assertLiveResponse(new Response(null, { headers }), body, version)).toThrow(
+        'JSON object',
+      );
+    });
+  }
 
   it.each([
     {},

@@ -1,4 +1,5 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'bun:test';
+
 import { palettes } from '../../src/data/palettes';
 import { tokenLabels } from '../../src/models/palette';
 import { oppositeMode, resolveTheme } from '../../src/services/appearance';

@@ -1,5 +1,6 @@
 import { ArrowDown, ArrowUpRight, MoveUpRight } from 'lucide-react';
 import { useState } from 'react';
+
 import type { Palette } from '../models/palette';
 import { paletteVariables } from '../services/exports';
 

@@ -1,4 +1,5 @@
 import { readFile } from 'node:fs/promises';
+
 import manifest from '../package.json' with { type: 'json' };
 import { assertLiveResponse } from './lib/health.ts';
 

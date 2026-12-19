@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+
 import { collection } from '../data/collection';
 import type { Category, ColorFormat, PaletteMode, PublicationEntry } from '../models/palette';
 import { oppositeMode, resolveTheme } from '../services/appearance';

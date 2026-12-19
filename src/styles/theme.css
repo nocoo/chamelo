@@ -1,60 +1,60 @@
 @property --theme-background {
-  syntax: "<color>";
+  syntax: '<color>';
   inherits: true;
   initial-value: #f4f2ec;
 }
 @property --theme-surface {
-  syntax: "<color>";
+  syntax: '<color>';
   inherits: true;
   initial-value: #fbfbf5;
 }
 @property --theme-surface-alt {
-  syntax: "<color>";
+  syntax: '<color>';
   inherits: true;
   initial-value: #e9edde;
 }
 @property --theme-text {
-  syntax: "<color>";
+  syntax: '<color>';
   inherits: true;
   initial-value: #293c35;
 }
 @property --theme-text-muted {
-  syntax: "<color>";
+  syntax: '<color>';
   inherits: true;
   initial-value: #68705f;
 }
 @property --theme-border {
-  syntax: "<color>";
+  syntax: '<color>';
   inherits: true;
   initial-value: #dadcd1;
 }
 @property --theme-primary {
-  syntax: "<color>";
+  syntax: '<color>';
   inherits: true;
   initial-value: #203c33;
 }
 @property --theme-primary-hover {
-  syntax: "<color>";
+  syntax: '<color>';
   inherits: true;
   initial-value: #355245;
 }
 @property --theme-on-primary {
-  syntax: "<color>";
+  syntax: '<color>';
   inherits: true;
   initial-value: #f8faef;
 }
 @property --theme-accent {
-  syntax: "<color>";
+  syntax: '<color>';
   inherits: true;
   initial-value: #a65f44;
 }
 @property --theme-on-accent {
-  syntax: "<color>";
+  syntax: '<color>';
   inherits: true;
   initial-value: #fffdf1;
 }
 @property --theme-focus {
-  syntax: "<color>";
+  syntax: '<color>';
   inherits: true;
   initial-value: #8d4934;
 }
@@ -99,11 +99,11 @@
     --theme-focus var(--theme-duration) var(--ease);
 }
 
-.theme-root[data-mode="light"] {
+.theme-root[data-mode='light'] {
   color-scheme: light;
 }
 
-.theme-root[data-mode="dark"] {
+.theme-root[data-mode='dark'] {
   color-scheme: dark;
   --shadow: 0 28px 90px -40px rgb(0 0 0 / 62%), 0 2px 6px rgb(0 0 0 / 28%);
 }
@@ -113,7 +113,7 @@
     --line: oklch(from var(--page) calc(l - 0.1) c h);
   }
 
-  .theme-root[data-mode="dark"] {
+  .theme-root[data-mode='dark'] {
     --line: oklch(from var(--page) calc(l + 0.1) c h);
   }
 }
@@ -209,7 +209,7 @@
   color: var(--subtle);
 }
 
-.theme-root[data-mode="dark"] .ambient-artwork {
+.theme-root[data-mode='dark'] .ambient-artwork {
   opacity: 0.22;
 }
 

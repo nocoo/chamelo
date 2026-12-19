@@ -12,9 +12,10 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { useState } from 'react';
+
 import {
-  type ColorFormat,
   categories,
+  type ColorFormat,
   colorFormats,
   type PublicationEntry,
 } from '../models/palette';

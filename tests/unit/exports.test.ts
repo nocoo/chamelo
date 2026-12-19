@@ -1,4 +1,5 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'bun:test';
+
 import { type PublicationEntry, type ThemeToken, tokenLabels } from '../../src/models/palette';
 import { formatColor } from '../../src/services/colors';
 import { createAgentPrompt, createCss, paletteVariables } from '../../src/services/exports';

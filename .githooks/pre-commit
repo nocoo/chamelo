@@ -1,0 +1,26 @@
+#!/bin/sh
+set -eu
+
+root="$(git rev-parse --show-toplevel)"
+cd "$root"
+
+bun fmt --staged --no-script
+bun lint --staged --no-script --max-warnings=0
+
+snapshot="$(mktemp -d "${TMPDIR:-/tmp}/chamelo-index.XXXXXX")"
+trap 'rm -rf "$snapshot"' EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+
+git checkout-index --all --force --prefix="$snapshot/"
+ln -s "$root/node_modules" "$snapshot/node_modules"
+if [ -d "$root/.cloudflare/types" ]; then
+  mkdir -p "$snapshot/.cloudflare"
+  ln -s "$root/.cloudflare/types" "$snapshot/.cloudflare/types"
+fi
+
+(cd "$snapshot" && bun check --no-script && bun test tests/unit)
+
+if command -v gitleaks >/dev/null 2>&1; then
+  gitleaks git --staged --no-banner --redact
+fi

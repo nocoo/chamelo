@@ -1,5 +1,6 @@
+import { describe, expect, it } from 'bun:test';
 import { existsSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
+
 import { buildCatalog, collection } from '../../src/data/collection';
 import { draftPalettes } from '../../src/data/draft-palettes';
 import { palettes } from '../../src/data/palettes';

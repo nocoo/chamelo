@@ -13,6 +13,7 @@ import {
   X,
 } from 'lucide-react';
 import { useEffect } from 'react';
+
 import { categories } from '../models/palette';
 import { siteThemeVariables } from '../services/siteTheme';
 import { Atmosphere } from './Atmosphere';

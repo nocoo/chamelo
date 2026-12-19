@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+
 import type { Connect, Plugin } from 'vite';
+
 import { parseVersion } from './lib/versioning.ts';
 
 export function liveMiddleware(body: string): Connect.NextHandleFunction {

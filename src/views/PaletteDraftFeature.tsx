@@ -1,4 +1,5 @@
 import { CircleDashed, ImageOff } from 'lucide-react';
+
 import { categories, type DraftEntry } from '../models/palette';
 
 const directionRows = [

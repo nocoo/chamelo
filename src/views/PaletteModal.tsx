@@ -1,5 +1,6 @@
 import { ArrowDownToLine, Check, Copy, Sparkles, X } from 'lucide-react';
 import { useEffect, useRef } from 'react';
+
 import { type ThemeToken, tokenLabels } from '../models/palette';
 import { themeContrastChecks } from '../services/colors';
 import { createAgentPrompt } from '../services/exports';

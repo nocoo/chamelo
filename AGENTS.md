@@ -8,7 +8,7 @@ Docs: [README](README.md) · [Product Spec](docs/01-product-spec.md) · [Brand](
 - Local dev: `https://chamelo.dev.hexly.ai` (`127.0.0.1:7061`, `bun run dev` or `cf dev`); reserved test ports E2E `17061`, Playwright/BDD `27061`.
 - Cloudflare CLI (`cf@1.0.0` + `cloudflare.config.ts` + `@cloudflare/vite-plugin@2.0.0`): `bun run cf:typegen` (`cf workers types` -> `.cloudflare/types/index.d.ts`), `bun run build` (`cf build` -> `.cloudflare/output/v1/workers/default/assets`), `bun run deploy:check` (`cf deploy --prebuilt --dry-run`).
 - `bun run artwork:prepare -- <id> --model gpt-image-2.5-sunburst` runs offline and requires the real `--model` string (cannot infer from pixels).
-- `bun run release -- --dry-run` commits locally only; `bun run verify:l1-gate` proves the Husky pre-commit gate.
+- `bun run release -- --dry-run` commits locally only; `git config core.hooksPath .githooks` activates `.githooks/pre-commit` (`bun fmt --staged`, `bun lint --staged --max-warnings=0`, index-snapshot `bun check` + `bun test tests/unit`, and `gitleaks` when installed).
 
 ## Invariants
 
@@ -25,7 +25,8 @@ Docs: [README](README.md) · [Product Spec](docs/01-product-spec.md) · [Brand](
 
 Follows `system1-quality` ([quality-slots.yml](.github/workflows/quality-slots.yml), invoked by [pipeline.yml](.github/workflows/pipeline.yml)).
 
-- `L1` enforces >=90% lines/statements/functions and >=85% branches on `src/services`, `src/viewmodels`, and `scripts/lib` (views excluded).
+- `L1` runs `bun test tests/unit --coverage` with `base-ci` `lcov_gate.ts` enforcing aggregate `>=90%` lines and `>=90%` functions on `src/services/**/*.ts`, `src/viewmodels/**/*.ts`, and `scripts/lib/**/*.ts` (views excluded); Bun LCOV omits `BRF/BRH` branch totals.
+- `S2` uses `bun fmt --check` and `bun lint --max-warnings=0` (`bun:test/no-focused-tests`, `bun:test/no-disabled-tests`); compared with Biome, `bun lint` lacks `css/*`, `html/*`, `performance/noDelete`, and `security/noSecrets` (`gitleaks` covers secrets in `G1` and pre-commit).
 - `L2 Runtime` and `L3 Integration`: `N/A` (static Worker SPA without app API); local `pre-push` hook: `planned`.
 
 ## Skills

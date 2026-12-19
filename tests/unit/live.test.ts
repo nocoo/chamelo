@@ -1,6 +1,7 @@
+import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
 import { createServer } from 'node:http';
 import type { AddressInfo } from 'node:net';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+
 import { version } from '../../package.json';
 import { liveMiddleware } from '../../scripts/site-metadata';
 
