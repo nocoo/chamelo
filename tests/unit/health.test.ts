@@ -1,10 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 
-import { assertLiveJsonResponse, assertLiveResponse } from '../../scripts/lib/health';
+import { assertLegacyLiveRedirect, assertLiveJsonResponse } from '../../scripts/lib/health';
 
-const version = '0.2.2';
-const payload = { status: 'ok', name: 'chamelo', version };
-const headers = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' };
+const version = '0.2.7';
 const liveJsonPayload = { status: 'ok', version };
 const liveJsonHeaders = {
   'Content-Type': 'application/json; charset=utf-8',
@@ -12,65 +10,40 @@ const liveJsonHeaders = {
   'X-Robots-Tag': 'noindex',
 };
 
-describe('production health contract', () => {
-  it('accepts the exact release version and uncached JSON', () => {
+describe('legacy /api/live redirect contract', () => {
+  it('accepts HTTP 301 redirecting to /live.json', () => {
     expect(() =>
-      assertLiveResponse(new Response(null, { headers }), payload, version),
+      assertLegacyLiveRedirect(
+        new Response(null, { status: 301, headers: { Location: '/live.json' } }),
+      ),
+    ).not.toThrow();
+    expect(() =>
+      assertLegacyLiveRedirect(
+        new Response(null, {
+          status: 301,
+          headers: { Location: 'https://chamelo.hexly.ai/live.json' },
+        }),
+      ),
     ).not.toThrow();
   });
 
-  it('accepts case-insensitive content type and multiple cache directives', () => {
-    const response = new Response(null, {
-      headers: { 'Content-Type': 'Application/JSON', 'Cache-Control': 'max-age=0, No-Store' },
-    });
-    expect(() => assertLiveResponse(response, payload, version)).not.toThrow();
-  });
-
-  it('rejects unsuccessful HTTP responses', () => {
+  it('rejects non-301 status codes', () => {
     expect(() =>
-      assertLiveResponse(new Response(null, { status: 503, headers }), payload, version),
-    ).toThrow('HTTP 200');
+      assertLegacyLiveRedirect(
+        new Response(null, { status: 200, headers: { Location: '/live.json' } }),
+      ),
+    ).toThrow('HTTP 301');
   });
 
-  it.each(['text/html', 'application/jsonp', ''])('rejects incorrect content types: %s', (type) => {
-    const response = new Response(null, { headers: { ...headers, 'Content-Type': type } });
-    expect(() => assertLiveResponse(response, payload, version)).toThrow('application/json');
-  });
-
-  it('rejects a missing content type', () => {
-    expect(() => assertLiveResponse(new Response(null), payload, version)).toThrow(
-      'application/json',
-    );
-  });
-
-  it.each(['max-age=3600', 'no-cache', ''])('rejects cacheable health responses: %s', (cache) => {
-    const response = new Response(null, { headers: { ...headers, 'Cache-Control': cache } });
-    expect(() => assertLiveResponse(response, payload, version)).toThrow('no-store');
-  });
-
-  it('rejects a missing cache policy', () => {
-    const response = new Response(null, { headers: { 'Content-Type': 'application/json' } });
-    expect(() => assertLiveResponse(response, payload, version)).toThrow('no-store');
-  });
-
-  for (const body of [null, [], 'ok', 1]) {
-    it(`rejects non-object payloads: ${JSON.stringify(body)}`, () => {
-      expect(() => assertLiveResponse(new Response(null, { headers }), body, version)).toThrow(
-        'JSON object',
+  it.each(['', '/index.html', 'https://chamelo.hexly.ai/api/live'])(
+    'rejects invalid redirect location: %s',
+    (location) => {
+      const headers: Record<string, string> = location ? { Location: location } : {};
+      expect(() => assertLegacyLiveRedirect(new Response(null, { status: 301, headers }))).toThrow(
+        '/live.json',
       );
-    });
-  }
-
-  it.each([
-    {},
-    { ...payload, status: 'error' },
-    { ...payload, name: 'another-app' },
-    { ...payload, version: '0.1.0' },
-  ])('rejects incorrect product or version metadata: %j', (body) => {
-    expect(() => assertLiveResponse(new Response(null, { headers }), body, version)).toThrow(
-      'Chamelo v0.2.2',
-    );
-  });
+    },
+  );
 });
 
 describe('static /live.json health contract', () => {
@@ -136,6 +109,6 @@ describe('static /live.json health contract', () => {
   ])('rejects invalid /live.json payloads: %j', (body) => {
     expect(() =>
       assertLiveJsonResponse(new Response(null, { headers: liveJsonHeaders }), body, version),
-    ).toThrow('v0.2.2');
+    ).toThrow(`v${version}`);
   });
 });

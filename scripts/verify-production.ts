@@ -1,14 +1,14 @@
 import { readFile } from 'node:fs/promises';
 
 import manifest from '../package.json' with { type: 'json' };
-import { assertLiveJsonResponse, assertLiveResponse } from './lib/health.ts';
+import { assertLegacyLiveRedirect, assertLiveJsonResponse } from './lib/health.ts';
 
 const origin = 'https://chamelo.hexly.ai';
 
-function request(pathname: string): Promise<Response> {
+function request(pathname: string, redirect: RequestRedirect = 'error'): Promise<Response> {
   return fetch(new URL(pathname, origin), {
     headers: { 'Cache-Control': 'no-cache' },
-    redirect: 'error',
+    redirect,
     signal: AbortSignal.timeout(15_000),
   });
 }
@@ -18,17 +18,17 @@ async function main() {
     new URL('../.cloudflare/output/v1/workers/default/assets/index.html', import.meta.url),
     'utf8',
   );
-  const [live, liveJson, page] = await Promise.all([
-    request('/api/live'),
+  const [liveJson, legacyLive, page] = await Promise.all([
     request('/live.json'),
+    request('/api/live', 'manual'),
     request('/'),
   ]);
-  assertLiveResponse(live, await live.json(), manifest.version);
   const liveJsonRaw = await liveJson.text();
   if (Buffer.byteLength(liveJsonRaw, 'utf8') > 4096) {
     throw new Error('/live.json response exceeds 4096 bytes.');
   }
   assertLiveJsonResponse(liveJson, JSON.parse(liveJsonRaw), manifest.version);
+  assertLegacyLiveRedirect(legacyLive);
   if (page.status !== 200 || !page.headers.get('content-type')?.includes('text/html')) {
     throw new Error('The production page did not return HTML with HTTP 200.');
   }

@@ -5,17 +5,18 @@ import type { AddressInfo } from 'node:net';
 import { resolve } from 'node:path';
 
 import { version } from '../../package.json';
-import { liveMiddleware, siteMetadata } from '../../scripts/site-metadata';
+import {
+  legacyLiveRedirectMiddleware,
+  liveMiddleware,
+  siteMetadata,
+} from '../../scripts/site-metadata';
 
-const payload = { status: 'ok', version, name: 'chamelo' };
 const liveJsonPayload = { status: 'ok', version };
-const apiMiddleware = liveMiddleware(JSON.stringify(payload), '/api/live');
-const liveJsonMiddleware = liveMiddleware(JSON.stringify(liveJsonPayload), '/live.json', {
-  'X-Robots-Tag': 'noindex',
-});
+const liveJsonMiddleware = liveMiddleware(JSON.stringify(liveJsonPayload));
+const redirectMiddleware = legacyLiveRedirectMiddleware();
 const server = createServer((request, response) =>
-  apiMiddleware(request, response, () =>
-    liveJsonMiddleware(request, response, () => {
+  liveJsonMiddleware(request, response, () =>
+    redirectMiddleware(request, response, () => {
       response.statusCode = 404;
       response.end();
     }),
@@ -34,13 +35,6 @@ afterAll(async () => {
 });
 
 describe('local health middleware', () => {
-  it('returns anonymous uncached JSON with the manifest version', async () => {
-    const response = await fetch(`${origin}/api/live?probe=1`);
-    expect(response.status).toBe(200);
-    expect(response.headers.get('cache-control')).toBe('no-store');
-    expect(response.headers.get('content-type')).toContain('application/json');
-    expect(await response.json()).toEqual(payload);
-  });
   it('serves /live.json with strict headers and exact static payload', async () => {
     const response = await fetch(`${origin}/live.json?probe=1`);
     expect(response.status).toBe(200);
@@ -49,13 +43,18 @@ describe('local health middleware', () => {
     expect(response.headers.get('x-robots-tag')).toBe('noindex');
     expect(await response.json()).toEqual(liveJsonPayload);
   });
+  it('redirects legacy /api/live to /live.json with HTTP 301', async () => {
+    const response = await fetch(`${origin}/api/live`, { redirect: 'manual' });
+    expect(response.status).toBe(301);
+    expect(response.headers.get('location')).toBe('/live.json');
+  });
   it('supports HEAD without a body', async () => {
-    const response = await fetch(`${origin}/api/live`, { method: 'HEAD' });
+    const response = await fetch(`${origin}/live.json`, { method: 'HEAD' });
     expect(response.status).toBe(200);
     expect(await response.text()).toBe('');
   });
   it('rejects writes and does not intercept other paths', async () => {
-    const response = await fetch(`${origin}/api/live`, { method: 'POST' });
+    const response = await fetch(`${origin}/live.json`, { method: 'POST' });
     expect(response.status).toBe(405);
     expect(response.headers.get('allow')).toBe('GET, HEAD');
     expect(await response.json()).toMatchObject({ status: 'error' });
@@ -63,8 +62,8 @@ describe('local health middleware', () => {
   });
 });
 
-describe('static /live.json build artifact and headers', () => {
-  it('emits both api/live and live.json matching package.json version', () => {
+describe('static /live.json build artifact, headers, and redirects', () => {
+  it('emits live.json matching package.json version without legacy api/live', () => {
     const plugin = siteMetadata(version);
     const emitted: Array<{ fileName: string; source: string }> = [];
     const generateBundle = plugin.generateBundle as unknown as (this: {
@@ -78,16 +77,21 @@ describe('static /live.json build artifact and headers', () => {
     const liveJson = emitted.find((file) => file.fileName === 'live.json');
     const apiLive = emitted.find((file) => file.fileName === 'api/live');
     expect(liveJson).toBeDefined();
-    expect(apiLive).toBeDefined();
+    expect(apiLive).toBeUndefined();
     expect(Buffer.byteLength(liveJson!.source, 'utf8')).toBeLessThanOrEqual(4096);
     expect(JSON.parse(liveJson!.source)).toEqual({ status: 'ok', version });
-    expect(JSON.parse(apiLive!.source)).toEqual({ status: 'ok', version, name: 'chamelo' });
   });
 
-  it('declares /live.json static asset headers in public/_headers', () => {
+  it('declares /live.json static asset headers and /api/live 301 redirect', () => {
     const headersFile = readFileSync(resolve(import.meta.dirname, '../../public/_headers'), 'utf8');
     expect(headersFile).toMatch(
       /\/live\.json\n\s+Content-Type: application\/json; charset=utf-8\n\s+Cache-Control: no-store\n\s+X-Robots-Tag: noindex/,
     );
+    expect(headersFile).not.toContain('/api/live');
+    const redirectsFile = readFileSync(
+      resolve(import.meta.dirname, '../../public/_redirects'),
+      'utf8',
+    );
+    expect(redirectsFile).toMatch(/^\/api\/live\s+\/live\.json\s+301$/m);
   });
 });

@@ -7,8 +7,8 @@ import { parseVersion } from './lib/versioning.ts';
 
 export function liveMiddleware(
   body: string,
-  pathname = '/api/live',
-  extraHeaders: Record<string, string> = {},
+  pathname = '/live.json',
+  extraHeaders: Record<string, string> = { 'X-Robots-Tag': 'noindex' },
 ): Connect.NextHandleFunction {
   return (request, response, next) => {
     if (request.url?.split('?')[0] !== pathname) return next();
@@ -28,27 +28,32 @@ export function liveMiddleware(
   };
 }
 
+export function legacyLiveRedirectMiddleware(): Connect.NextHandleFunction {
+  return (request, response, next) => {
+    if (request.url?.split('?')[0] !== '/api/live') return next();
+    response.statusCode = 301;
+    response.setHeader('Location', '/live.json');
+    response.end();
+  };
+}
+
 export function siteMetadata(version: string): Plugin {
   parseVersion(version);
-  const apiLiveBody = `${JSON.stringify({ status: 'ok', version, name: 'chamelo' })}\n`;
   const liveJsonBody = `${JSON.stringify({ status: 'ok', version })}\n`;
-  const liveJsonHeaders = { 'X-Robots-Tag': 'noindex' };
   return {
     name: 'chamelo-site-metadata',
     config: () => ({ define: { __APP_VERSION__: JSON.stringify(version) } }),
     configureServer(server) {
-      server.middlewares.use(liveMiddleware(apiLiveBody, '/api/live'));
-      server.middlewares.use(liveMiddleware(liveJsonBody, '/live.json', liveJsonHeaders));
+      server.middlewares.use(liveMiddleware(liveJsonBody));
+      server.middlewares.use(legacyLiveRedirectMiddleware());
     },
     configurePreviewServer(server) {
       const assetsDir = resolve(server.config.root, '.cloudflare/output/v1/workers/default/assets');
-      const apiArtifact = readFileSync(resolve(assetsDir, 'api/live'), 'utf8');
       const liveJsonArtifact = readFileSync(resolve(assetsDir, 'live.json'), 'utf8');
-      server.middlewares.use(liveMiddleware(apiArtifact, '/api/live'));
-      server.middlewares.use(liveMiddleware(liveJsonArtifact, '/live.json', liveJsonHeaders));
+      server.middlewares.use(liveMiddleware(liveJsonArtifact));
+      server.middlewares.use(legacyLiveRedirectMiddleware());
     },
     generateBundle() {
-      this.emitFile({ type: 'asset', fileName: 'api/live', source: apiLiveBody });
       this.emitFile({ type: 'asset', fileName: 'live.json', source: liveJsonBody });
     },
   };

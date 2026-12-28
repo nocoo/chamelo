@@ -17,16 +17,16 @@ test.describe('chamelo smoke', () => {
       pageErrors.push(error.message);
     });
 
-    const liveResponse = await request.get('/api/live');
-    expect(liveResponse.status()).toBe(200);
-    expect(await liveResponse.json()).toMatchObject({ status: 'ok', name: 'chamelo' });
-
     const liveJsonResponse = await request.get('/live.json');
     expect(liveJsonResponse.status()).toBe(200);
     expect(liveJsonResponse.headers()['content-type']).toBe('application/json; charset=utf-8');
     expect(liveJsonResponse.headers()['cache-control']).toBe('no-store');
     expect(liveJsonResponse.headers()['x-robots-tag']).toBe('noindex');
     expect(await liveJsonResponse.json()).toMatchObject({ status: 'ok' });
+
+    const legacyLiveResponse = await request.get('/api/live', { maxRedirects: 0 });
+    expect(legacyLiveResponse.status()).toBe(301);
+    expect(legacyLiveResponse.headers()['location']).toMatch(/\/live\.json$/);
 
     await page.goto('/');
     await expect(page).toHaveTitle(/守宫/);
