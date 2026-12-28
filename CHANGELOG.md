@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.2.7 - 2026-12-28
+
+- b3767a2 chore: redirect /api/live to /live.json
+
 ## v0.2.6 - 2026-12-28
 
 - ae5b871 feat: add static /live.json health endpoint
