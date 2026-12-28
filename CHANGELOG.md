@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.2.6 - 2026-12-28
+
+- ae5b871 feat: add static /live.json health endpoint
+- 247c1be Merge pull request #69 from nocoo/chore/deps-20261224
+- 2504c9c chore(deps): bump @playwright/test from 1.66.0 to 1.66.1 (#64)
+- bd99ca5 chore(deps): bump lucide-react from 1.91.0 to 1.96.0 (#59)
+- 74076b6 chore(deps): bump @cloudflare/vite-plugin from 2.0.3 to 2.2.3 (#60)
+- ecec0ac chore(deps): bump vite from 8.4.1 to 8.4.5 (#51)
+- 9f1988a Merge pull request #68 from nocoo/chore/base-ci-v2026-29
+- 963fe5f chore(ci): bump base-ci to v2026.29
+
 ## v0.2.5 - 2026-12-19
 
 - 0fb3907 chore: migrate to bun 1.5 native tooling
