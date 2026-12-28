@@ -5,12 +5,19 @@ import type { Connect, Plugin } from 'vite';
 
 import { parseVersion } from './lib/versioning.ts';
 
-export function liveMiddleware(body: string): Connect.NextHandleFunction {
+export function liveMiddleware(
+  body: string,
+  pathname = '/api/live',
+  extraHeaders: Record<string, string> = {},
+): Connect.NextHandleFunction {
   return (request, response, next) => {
-    if (request.url?.split('?')[0] !== '/api/live') return next();
+    if (request.url?.split('?')[0] !== pathname) return next();
     response.setHeader('Content-Type', 'application/json; charset=utf-8');
     response.setHeader('Cache-Control', 'no-store');
     response.setHeader('X-Content-Type-Options', 'nosniff');
+    for (const [header, value] of Object.entries(extraHeaders)) {
+      response.setHeader(header, value);
+    }
     if (request.method !== 'GET' && request.method !== 'HEAD') {
       response.statusCode = 405;
       response.setHeader('Allow', 'GET, HEAD');
@@ -23,22 +30,26 @@ export function liveMiddleware(body: string): Connect.NextHandleFunction {
 
 export function siteMetadata(version: string): Plugin {
   parseVersion(version);
-  const body = `${JSON.stringify({ status: 'ok', version, name: 'chamelo' })}\n`;
+  const apiLiveBody = `${JSON.stringify({ status: 'ok', version, name: 'chamelo' })}\n`;
+  const liveJsonBody = `${JSON.stringify({ status: 'ok', version })}\n`;
+  const liveJsonHeaders = { 'X-Robots-Tag': 'noindex' };
   return {
     name: 'chamelo-site-metadata',
     config: () => ({ define: { __APP_VERSION__: JSON.stringify(version) } }),
     configureServer(server) {
-      server.middlewares.use(liveMiddleware(body));
+      server.middlewares.use(liveMiddleware(apiLiveBody, '/api/live'));
+      server.middlewares.use(liveMiddleware(liveJsonBody, '/live.json', liveJsonHeaders));
     },
     configurePreviewServer(server) {
-      const artifact = readFileSync(
-        resolve(server.config.root, '.cloudflare/output/v1/workers/default/assets', 'api/live'),
-        'utf8',
-      );
-      server.middlewares.use(liveMiddleware(artifact));
+      const assetsDir = resolve(server.config.root, '.cloudflare/output/v1/workers/default/assets');
+      const apiArtifact = readFileSync(resolve(assetsDir, 'api/live'), 'utf8');
+      const liveJsonArtifact = readFileSync(resolve(assetsDir, 'live.json'), 'utf8');
+      server.middlewares.use(liveMiddleware(apiArtifact, '/api/live'));
+      server.middlewares.use(liveMiddleware(liveJsonArtifact, '/live.json', liveJsonHeaders));
     },
     generateBundle() {
-      this.emitFile({ type: 'asset', fileName: 'api/live', source: body });
+      this.emitFile({ type: 'asset', fileName: 'api/live', source: apiLiveBody });
+      this.emitFile({ type: 'asset', fileName: 'live.json', source: liveJsonBody });
     },
   };
 }

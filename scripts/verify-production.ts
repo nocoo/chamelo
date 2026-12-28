@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 
 import manifest from '../package.json' with { type: 'json' };
-import { assertLiveResponse } from './lib/health.ts';
+import { assertLiveJsonResponse, assertLiveResponse } from './lib/health.ts';
 
 const origin = 'https://chamelo.hexly.ai';
 
@@ -18,8 +18,17 @@ async function main() {
     new URL('../.cloudflare/output/v1/workers/default/assets/index.html', import.meta.url),
     'utf8',
   );
-  const [live, page] = await Promise.all([request('/api/live'), request('/')]);
+  const [live, liveJson, page] = await Promise.all([
+    request('/api/live'),
+    request('/live.json'),
+    request('/'),
+  ]);
   assertLiveResponse(live, await live.json(), manifest.version);
+  const liveJsonRaw = await liveJson.text();
+  if (Buffer.byteLength(liveJsonRaw, 'utf8') > 4096) {
+    throw new Error('/live.json response exceeds 4096 bytes.');
+  }
+  assertLiveJsonResponse(liveJson, JSON.parse(liveJsonRaw), manifest.version);
   if (page.status !== 200 || !page.headers.get('content-type')?.includes('text/html')) {
     throw new Error('The production page did not return HTML with HTTP 200.');
   }

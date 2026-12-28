@@ -19,7 +19,7 @@ Docs: [README](README.md) · [Product Spec](docs/01-product-spec.md) · [Brand](
 - Derive catalogue numbers from `src/data/collection.ts` position; never store numbers in data.
 - `src/services/appearance.ts` opposite-mode derivation must pass `themeContrastChecks`; curated tokens stay authoritative for exports and preview.
 - Root `.env` (`AZURE_OPENAI_ENDPOINT`/`AZURE_OPENAI_API_KEY`) is internal generation only; never print, track, or expose via `VITE_` or client code.
-- `package.json` is version SSOT (`/api/live` is static liveness); `main` triggers Worker CD (`pipeline.yml` D1–D5 reusing B1 `.cloudflare/output`); no local deploy.
+- `package.json` is version SSOT (`/live.json` is static liveness per `system1-live`; `/api/live` retained during migration); `main` triggers Worker CD (`pipeline.yml` D1–D5 reusing B1 `.cloudflare/output`); no local deploy.
 
 ## Quality Exceptions
 
